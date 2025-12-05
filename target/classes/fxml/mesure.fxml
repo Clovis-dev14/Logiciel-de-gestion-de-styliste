@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.mycompany.logiciel.projetlogiciel.controllers.MesuresController" prefWidth="1200" prefHeight="730" style="-fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    
+    <!-- SIDEBAR IDENTIQUE AU DASHBOARD -->
+    <left>
+        <VBox spacing="0" prefWidth="280" style="-fx-background-color: #26367e; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 20, 0.3, 0, 0); -fx-border-color: rgba(255, 255, 255, 0.2); -fx-border-width: 0 1px 0 0;">
+            <HBox alignment="CENTER" spacing="16" style="-fx-padding: 32 24; -fx-background-color: rgba(255, 255, 255, 0.05); -fx-border-color: rgba(255, 255, 255, 0.1); -fx-border-width: 0 0 1px 0;">
+                <Label text="✂️" style="-fx-font-size: 24px; -fx-padding: 12; -fx-background-color: linear-gradient(to bottom right, #6366f1, #a855f7); -fx-background-radius: 50%; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.5), 15, 0.3, 0, 0);"/>
+                <VBox>
+                    <Label text="TAILLEUR" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: #ffffff; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 2, 0.0, 0, 1);"/>
+                    <Label text="PRO" style="-fx-font-size: 12px; -fx-font-weight: 500; -fx-text-fill: rgba(255, 255, 255, 0.8); -fx-letter-spacing: 1px;"/>
+                </VBox>
+            </HBox>
+            <Region prefHeight="24"/>
+            <VBox spacing="8" style="-fx-padding: 0 16;">
+                <Button fx:id="btnDashboard" text="📊 Tableau de bord" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                <Button fx:id="btnClients" text="👥 Clients" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                <Button fx:id="btnMesures" text="📏 Mesures" style="-fx-background-color: rgba(255, 255, 255, 0.2); -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 700; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.3), 12, 0.0, 0, 0); -fx-border-color: rgba(255, 255, 255, 0.3); -fx-border-width: 1px;"/>
+                <Button fx:id="btnCommandes" text="📋 Commandes" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                <Button fx:id="btnPaiements" text="💳 Paiements" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                <Button fx:id="btnStats" text="📈 Statistiques" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                <Button fx:id="btnRdv" text="📅 Rendez-vous" style="-fx-background-color: transparent; -fx-text-fill:  #ffffff; -fx-font-size: 16px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 20; -fx-background-color: rgba(255, 255, 255, 0.05); -fx-background-radius: 12; -fx-border-radius: 12; -fx-margin: 16;">
+                <Label text="👤" style="-fx-font-size: 18px; -fx-padding: 8; -fx-background-color: linear-gradient(to bottom right, #10b981, #059669); -fx-background-radius: 50%; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.5), 8, 0.2, 0, 0);"/>
+                <VBox>
+                    <Label text="Admin" style="-fx-text-fill: #ffffff; -fx-font-weight: 600; -fx-font-size: 14px;"/>
+                    <Label text="En ligne" style="-fx-text-fill: rgba(255, 255, 255, 0.7); -fx-font-size: 12px;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- HEADER -->
+    <top>
+        <HBox spacing="24" alignment="CENTER_LEFT" prefHeight="80" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0.0, 0, 2); -fx-border-color: rgba(255, 255, 255, 0.2); -fx-border-width: 0 0 1px 0; -fx-padding: 20 32;">
+            <Label text="Gestion des Mesures" style="-fx-font-size: 28px; -fx-font-weight: 800; -fx-text-fill: #1e293b; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 2, 0.0, 0, 1);"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="16" alignment="CENTER_RIGHT">
+                <TextField fx:id="txtSearchClient" promptText="🔍 Rechercher un client..." prefWidth="200" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12; -fx-font-size: 14px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0.0, 0, 2);"/>
+                <Label fx:id="lblCurrentDate" text="26 juillet 2025" style="-fx-font-size: 14px; -fx-text-fill: #64748b; -fx-font-weight: 500;"/>
+                <Button fx:id="btnLogout" text="Déconnexion" style="-fx-background-color: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); -fx-text-fill: #000000; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 20; -fx-font-weight: 600; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.3), 6, 0.0, 0, 2);"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- CONTENU PRINCIPAL -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-hbar-policy: never;">
+            <VBox spacing="32" style="-fx-padding: 32;">
+                
+                <!-- STATISTIQUES RAPIDES -->
+                <HBox spacing="24" alignment="CENTER">
+                    <VBox spacing="16" alignment="CENTER_LEFT" prefWidth="240" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0.0, 0, 5); -fx-border-color: rgba(99, 102, 241, 0.3); -fx-border-width: 1px;">
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <Label text="📏" style="-fx-font-size: 32px; -fx-padding: 12; -fx-background-color: rgba(99, 102, 241, 0.1); -fx-background-radius: 12; -fx-border-radius: 12;"/>
+                            <VBox spacing="4">
+                                <Label text="Total Mesures" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 14px;"/>
+                                <Label fx:id="lblTotalMesures" text="0" style="-fx-text-fill: #6366f1; -fx-font-weight: 800; -fx-font-size: 32px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 2, 0.0, 0, 1);"/>
+                            </VBox>
+                        </HBox>
+                        <Label text="Toutes catégories" style="-fx-text-fill: #10b981; -fx-font-weight: 600; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="16" alignment="CENTER_LEFT" prefWidth="240" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0.0, 0, 5); -fx-border-color: rgba(16, 185, 129, 0.3); -fx-border-width: 1px;">
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <Label text="👥" style="-fx-font-size: 32px; -fx-padding: 12; -fx-background-color: rgba(16, 185, 129, 0.1); -fx-background-radius: 12; -fx-border-radius: 12;"/>
+                            <VBox spacing="4">
+                                <Label text="Clients Mesurés" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 14px;"/>
+                                <Label fx:id="lblClientsMesures" text="0" style="-fx-text-fill: #10b981; -fx-font-weight: 800; -fx-font-size: 32px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 2, 0.0, 0, 1);"/>
+                            </VBox>
+                        </HBox>
+                        <Label text="Ce mois" style="-fx-text-fill: #10b981; -fx-font-weight: 600; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="16" alignment="CENTER_LEFT" prefWidth="240" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0.0, 0, 5); -fx-border-color: rgba(245, 158, 11, 0.3); -fx-border-width: 1px;">
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <Label text="📅" style="-fx-font-size: 32px; -fx-padding: 12; -fx-background-color: rgba(245, 158, 11, 0.1); -fx-background-radius: 12; -fx-border-radius: 12;"/>
+                            <VBox spacing="4">
+                                <Label text="Cette Semaine" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 14px;"/>
+                                <Label fx:id="lblMesuresSemaine" text="0" style="-fx-text-fill: #f59e0b; -fx-font-weight: 800; -fx-font-size: 32px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 2, 0.0, 0, 1);"/>
+                            </VBox>
+                        </HBox>
+                        <Label text="Nouvelles mesures" style="-fx-text-fill: #10b981; -fx-font-weight: 600; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="16" alignment="CENTER_LEFT" prefWidth="240" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0.0, 0, 5); -fx-border-color: rgba(239, 68, 68, 0.3); -fx-border-width: 1px;">
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <Label text="⚠️" style="-fx-font-size: 32px; -fx-padding: 12; -fx-background-color: rgba(239, 68, 68, 0.1); -fx-background-radius: 12; -fx-border-radius: 12;"/>
+                            <VBox spacing="4">
+                                <Label text="À Mettre à Jour" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 14px;"/>
+                                <Label fx:id="lblMesuresObsoletes" text="0" style="-fx-text-fill: #ef4444; -fx-font-weight: 800; -fx-font-size: 32px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 2, 0.0, 0, 1);"/>
+                            </VBox>
+                        </HBox>
+                        <Label text="> 6 mois" style="-fx-text-fill: #f59e0b; -fx-font-weight: 600; -fx-font-size: 12px;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- FORMULAIRE NOUVELLE MESURE -->
+                <VBox spacing="24" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 32; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 20, 0.0, 0, 8); -fx-border-color: rgba(255, 255, 255, 0.3); -fx-border-width: 1px;">
+                    
+                    <!-- HEADER FORMULAIRE -->
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <Label text="📏" style="-fx-font-size: 24px; -fx-text-fill: #6366f1;"/>
+                        <Label text="Nouvelle Prise de Mesures" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnSaveMesure" text="💾 Enregistrer" style="-fx-background-color: linear-gradient(135deg, #10b981 0%, #059669 100%); -fx-text-fill: #000000; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 20; -fx-font-weight: 600; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.3), 6, 0.0, 0, 3);"/>
+                        <Button fx:id="btnClearForm" text="🗑️ Effacer" style="-fx-background-color: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); -fx-text-fill: #000000; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 20; -fx-font-weight: 600; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.3), 6, 0.0, 0, 3);"/>
+                    </HBox>
+
+                    <!-- INFORMATIONS CLIENT ET TYPE -->
+                    <HBox spacing="24">
+                        <VBox spacing="12" prefWidth="300">
+                            <Label text="👤 Client" style="-fx-font-weight: 600; -fx-text-fill: #1e293b; -fx-font-size: 14px;"/>
+                            <ComboBox fx:id="cmbClient" prefWidth="300" promptText="Sélectionner un client..." style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 12; -fx-font-size: 14px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0.0, 0, 2);"/>
+                        </VBox>
+                        
+                        <VBox spacing="12" prefWidth="200">
+                            <Label text="📋 Type de Vêtement" style="-fx-font-weight: 600; -fx-text-fill: #1e293b; -fx-font-size: 14px;"/>
+                            <ComboBox fx:id="cmbTypeVetement" prefWidth="200" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 12; -fx-font-size: 14px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0.0, 0, 2);"/>
+                        </VBox>
+                        
+                        <VBox spacing="12" prefWidth="150">
+                            <Label text="📐 Unité" style="-fx-font-weight: 600; -fx-text-fill: #1e293b; -fx-font-size: 14px;"/>
+                            <ComboBox fx:id="cmbUnite" prefWidth="150" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 12; -fx-font-size: 14px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0.0, 0, 2);"/>
+                        </VBox>
+                        
+                        <VBox spacing="12" prefWidth="150">
+                            <Label text="👕 Ajustement" style="-fx-font-weight: 600; -fx-text-fill: #1e293b; -fx-font-size: 14px;"/>
+                            <ComboBox fx:id="cmbAjustement" prefWidth="150" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 12; -fx-font-size: 14px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0.0, 0, 2);"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- MESURES PRINCIPALES -->
+                    <VBox spacing="20">
+                        <Label text="📏 Mesures Corporelles" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        
+                        <!-- LIGNE 1: TORSE -->
+                        <HBox spacing="20">
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour de Cou" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourCou" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour de Poitrine" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourPoitrine" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour de Taille" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourTaille" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour de Hanches" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourHanches" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Largeur Épaules" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtLargeurEpaules" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- LIGNE 2: BRAS -->
+                        <HBox spacing="20">
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Longueur Bras" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtLongueurBras" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Longueur Manche" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtLongueurManche" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour de Biceps" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourBiceps" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour de Poignet" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourPoignet" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Carrure" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtCarrure" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- LIGNE 3: JAMBES -->
+                        <HBox spacing="20">
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Longueur Jambe" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtLongueurJambe" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Entrejambe" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtEntrejambe" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour de Cuisse" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourCuisse" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour de Genou" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourGenou" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour de Mollet" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourMollet" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- LIGNE 4: DIMENSIONS CORPORELLES -->
+                        <HBox spacing="20">
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour de Cheville" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourCheville" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Hauteur Totale" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtHauteurTotale" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Longueur Dos" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtLongueurDos" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Hauteur Taille" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtHauteurTaille" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" prefWidth="150">
+                                <Label text="Tour d'Encolure" style="-fx-font-weight: 600; -fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <TextField fx:id="txtTourEncolure" promptText="cm" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10; -fx-font-size: 14px;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- NOTES ET PARTICULARITÉS -->
+                    <VBox spacing="12">
+                        <Label text="📋 Notes et Particularités" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        <TextArea fx:id="txtNotes" promptText="Ajoutez des notes sur les particularités du client, posture, ajustements spéciaux..." prefRowCount="3" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 12; -fx-font-size: 14px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0.0, 0, 2);"/>
+                    </VBox>
+                </VBox>
+
+                <!-- TABLEAU DES MESURES EXISTANTES -->
+                <VBox spacing="20" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 32; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 20, 0.0, 0, 8); -fx-border-color: rgba(255, 255, 255, 0.3); -fx-border-width: 1px;">
+                    
+                    <!-- HEADER TABLEAU -->
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <Label text="📊" style="-fx-font-size: 24px; -fx-text-fill: #6366f1;"/>
+                        <Label text="Historique des Mesures" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        
+                        <!-- FILTRES -->
+                        <HBox spacing="12" alignment="CENTER_RIGHT">
+                            <ComboBox fx:id="cmbFilterType" promptText="Type vêtement" prefWidth="150" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 8; -fx-font-size: 12px;"/>
+                            <ComboBox fx:id="cmbFilterClient" promptText="Client" prefWidth="150" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 8; -fx-font-size: 12px;"/>
+                            <Button fx:id="btnExportMesures" text="📤 Exporter" style="-fx-background-color: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); -fx-text-fill: #000000; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10 16; -fx-font-weight: 600; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.3), 4, 0.0, 0, 2);"/>
+                        </HBox>
+                    </HBox>
+
+                    <!-- TABLEAU PRINCIPAL -->
+                    <TableView fx:id="tableMesures" prefHeight="400" style="-fx-background-color: transparent; -fx-background-radius: 12; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 8, 0.0, 0, 2);">
+                        <columns>
+                            <TableColumn fx:id="colMesureId" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="colMesureClient" text="Client" prefWidth="140"/>
+                            <TableColumn fx:id="colMesureType" text="Type" prefWidth="100"/>
+                            <TableColumn fx:id="colMesureDate" text="Date Prise" prefWidth="100"/>
+                            <TableColumn fx:id="colMesurePoitrine" text="Poitrine" prefWidth="80"/>
+                            <TableColumn fx:id="colMesureTaille" text="Taille" prefWidth="80"/>
+                            <TableColumn fx:id="colMesureHanches" text="Hanches" prefWidth="80"/>
+                            <TableColumn fx:id="colMesureBras" text="Bras" prefWidth="80"/>
+                            <TableColumn fx:id="colMesureJambe" text="Jambe" prefWidth="80"/>
+                            <TableColumn fx:id="colMesureStatut" text="Statut" prefWidth="100"/>
+                            <TableColumn fx:id="colMesureActions" text="Actions" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ACTIONS RAPIDES ET PROCHAINES ACTIONS -->
+                <HBox spacing="24" alignment="CENTER">
+                    
+                    <!-- ACTIONS RAPIDES -->
+                    <VBox spacing="20" alignment="CENTER" prefWidth="350" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 16; -fx-border-radius: 16; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 12, 0.0, 0, 4); -fx-border-color: rgba(255, 255, 255, 0.3); -fx-border-width: 1px;">
+                        <Label text="⚡️ Actions Rapides" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        
+                        <Button fx:id="btnTemplateHomme" text="👔 Template Homme" style="-fx-background-color: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); -fx-text-fill: #1e293b;; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 20; -fx-font-weight: 600; -fx-cursor: hand; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.3), 6, 0.0, 0, 3);"/>
+                        
+                        <Button fx:id="btnTemplateFemme" text="👗 Template Femme" style="-fx-background-color: linear-gradient(135deg, #ec4899 0%, #be185d 100%); -fx-text-fill: #1e293b;; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 20; -fx-font-weight: 600; -fx-cursor: hand; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.3), 6, 0.0, 0, 3);"/>
+                        
+                        <Button fx:id="btnTemplateEnfant" text="👶 Template Enfant" style="-fx-background-color: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); -fx-text-fill: #1e293b;; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 20; -fx-font-weight: 600; -fx-cursor: hand; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.3), 6, 0.0, 0, 3);"/>
+                        
+                        <Button fx:id="btnCompareMesures" text="🔍 Comparer Mesures" style="-fx-background-color: linear-gradient(135deg, #10b981 0%, #059669 100%); -fx-text-fill: #1e293b;; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 20; -fx-font-weight: 600; -fx-cursor: hand; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.3), 6, 0.0, 0, 3);"/>
+                    </VBox>
+
+                    <!-- CLIENTS SANS MESURES -->
+                    <VBox spacing="16" alignment="TOP_LEFT" prefWidth="400" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 16; -fx-border-radius: 16; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 12, 0.0, 0, 4); -fx-border-color: rgba(255, 255, 255, 0.3); -fx-border-width: 1px;">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="⚠️ Clients Sans Mesures" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                            <Label fx:id="lblClientsSansMesures" text="0" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-padding: 4 8; -fx-background-radius: 50%; -fx-font-size: 12px; -fx-font-weight: 700;"/>
+                        </HBox>
+                        <ListView fx:id="listClientsSansMesures" prefHeight="180" style="-fx-background-color: rgba(255, 255, 255, 0.8); -fx-border-color: rgba(226, 232, 240, 0.5); -fx-border-width: 1px; -fx-border-radius: 12; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 4, 0.0, 0, 2);"/>
+                    </VBox>
+
+                    <!-- MESURES À METTRE À JOUR -->
+                    <VBox spacing="16" alignment="TOP_LEFT" prefWidth="400" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 16; -fx-border-radius: 16; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 12, 0.0, 0, 4); -fx-border-color: rgba(255, 255, 255, 0.3); -fx-border-width: 1px;">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="🔄 Mesures Obsolètes" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                            <Label fx:id="lblMesuresObsoletesCount" text="0" style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-padding: 4 8; -fx-background-radius: 50%; -fx-font-size: 12px; -fx-font-weight: 700;"/>
+                        </HBox>
+                        <ListView fx:id="listMesuresObsoletes" prefHeight="180" style="-fx-background-color: rgba(255, 255, 255, 0.8); -fx-border-color: rgba(226, 232, 240, 0.5); -fx-border-width: 1px; -fx-border-radius: 12; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 4, 0.0, 0, 2);"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

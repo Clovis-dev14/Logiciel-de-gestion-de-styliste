@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.scene.shape.Rectangle?>
+
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.mycompany.logiciel.projetlogiciel.controllers.RapportPaiementController"
+            fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;"
+            prefWidth="900" prefHeight="650">
+
+    <VBox alignment="TOP_CENTER" spacing="20"
+          style="-fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -fx-padding: 30;">
+
+        <!-- Card Container -->
+        <VBox spacing="24" maxWidth="1000"
+              style="-fx-background-color: #222222; -fx-background-radius: 20; -fx-padding: 32; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 25, 0.0, 0, 10);">
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="20"
+                  style="-fx-background-color: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+                         -fx-background-radius: 16; -fx-padding: 20;">
+                <Label text="📊" style="-fx-font-size: 28px; -fx-padding: 12;
+                                        -fx-background-color: rgba(255, 255, 255, 0.2);
+                                        -fx-background-radius: 50%;
+                                        -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.3), 8, 0.0, 0, 0);"/>
+                <VBox>
+                    <Label text="RAPPORT DES PAIEMENTS"
+                           style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #ffffff;
+                                  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 2, 0.0, 0, 1);"/>
+                    <Label text="Analyses et statistiques détaillées"
+                           style="-fx-font-size: 13px; -fx-text-fill: rgba(255, 255, 255, 0.9);"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox spacing="12">
+                    <ComboBox fx:id="cbPeriode" promptText="Période" prefWidth="120"
+                              style="-fx-background-color: rgba(255, 255, 255, 0.2); -fx-text-fill: white;">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Cette semaine"/>
+                                <String fx:value="Ce mois"/>
+                                <String fx:value="Ce trimestre"/>
+                                <String fx:value="Cette année"/>
+                                <String fx:value="Personnalisé"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                    <Button fx:id="btnExporter" text="📁 Exporter" prefWidth="100"
+                            style="-fx-background-color: rgba(255, 255, 255, 0.2); -fx-text-fill: #ffffff;
+                                   -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    <Button fx:id="btnClose" text="✕" prefWidth="40" prefHeight="40"
+                            style="-fx-background-color: rgba(255, 255, 255, 0.2); -fx-text-fill: #ffffff;
+                                   -fx-background-radius: 50%; -fx-font-size: 18px; -fx-font-weight: 700;
+                                   -fx-border-color: rgba(255, 255, 255, 0.3); -fx-border-width: 1px;
+                                   -fx-cursor: hand;"/>
+                </HBox>
+            </HBox>
+
+            <!-- KPIs Principaux -->
+            <HBox spacing="20" alignment="CENTER">
+                <VBox spacing="8" alignment="CENTER_LEFT" prefWidth="180"
+                      style="-fx-background-color: rgba(16, 185, 129, 0.1);
+                             -fx-background-radius: 16; -fx-padding: 20;
+                             -fx-border-color: rgba(16, 185, 129, 0.3); -fx-border-width: 1px;">
+                    <Label text="💰" style="-fx-font-size: 24px; -fx-text-fill: #10b981;"/>
+                    <Label text="Chiffre d'Affaires" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 11px;"/>
+                    <Label fx:id="lblChiffreAffaires" text="0 FCFA" 
+                           style="-fx-text-fill: #10b981; -fx-font-weight: 800; -fx-font-size: 18px;"/>
+                    <Label fx:id="lblEvolutionCA" text="+0%" 
+                           style="-fx-text-fill: #10b981; -fx-font-weight: 600; -fx-font-size: 11px;"/>
+                </VBox>
+                
+                <VBox spacing="8" alignment="CENTER_LEFT" prefWidth="180"
+                      style="-fx-background-color: rgba(59, 130, 246, 0.1);
+                             -fx-background-radius: 16; -fx-padding: 20;
+                             -fx-border-color: rgba(59, 130, 246, 0.3); -fx-border-width: 1px;">
+                    <Label text="📈" style="-fx-font-size: 24px; -fx-text-fill: #3b82f6;"/>
+                    <Label text="Nb Paiements" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 11px;"/>
+                    <Label fx:id="lblNbPaiements" text="0" 
+                           style="-fx-text-fill: #3b82f6; -fx-font-weight: 800; -fx-font-size: 18px;"/>
+                    <Label fx:id="lblEvolutionNb" text="+0%" 
+                           style="-fx-text-fill: #3b82f6; -fx-font-weight: 600; -fx-font-size: 11px;"/>
+                </VBox>
+                
+                <VBox spacing="8" alignment="CENTER_LEFT" prefWidth="180"
+                      style="-fx-background-color: rgba(245, 158, 11, 0.1);
+                             -fx-background-radius: 16; -fx-padding: 20;
+                             -fx-border-color: rgba(245, 158, 11, 0.3); -fx-border-width: 1px;">
+                    <Label text="💳" style="-fx-font-size: 24px; -fx-text-fill: #f59e0b;"/>
+                    <Label text="Ticket Moyen" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 11px;"/>
+                    <Label fx:id="lblTicketMoyen" text="0 FCFA" 
+                           style="-fx-text-fill: #f59e0b; -fx-font-weight: 800; -fx-font-size: 18px;"/>
+                    <Label fx:id="lblEvolutionTicket" text="+0%" 
+                           style="-fx-text-fill: #f59e0b; -fx-font-weight: 600; -fx-font-size: 11px;"/>
+                </VBox>
+                
+                <VBox spacing="8" alignment="CENTER_LEFT" prefWidth="180"
+                      style="-fx-background-color: rgba(168, 85, 247, 0.1);
+                             -fx-background-radius: 16; -fx-padding: 20;
+                             -fx-border-color: rgba(168, 85, 247, 0.3); -fx-border-width: 1px;">
+                    <Label text="⏳" style="-fx-font-size: 24px; -fx-text-fill: #a855f7;"/>
+                    <Label text="En Attente" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 11px;"/>
+                    <Label fx:id="lblEnAttente" text="0 FCFA" 
+                           style="-fx-text-fill: #a855f7; -fx-font-weight: 800; -fx-font-size: 18px;"/>
+                    <Label fx:id="lblPourcentageAttente" text="0%" 
+                           style="-fx-text-fill: #a855f7; -fx-font-weight: 600; -fx-font-size: 11px;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Graphiques -->
+            <HBox spacing="20" alignment="CENTER">
+                <!-- Graphique évolution des paiements -->
+                <VBox spacing="16" prefWidth="450"
+                      style="-fx-background-color: rgba(248, 250, 252, 0.9);
+                             -fx-background-radius: 16; -fx-padding: 20;">
+                    <Label text="📈 Évolution des Paiements (30 jours)"
+                           style="-fx-font-weight: 700; -fx-text-fill: #1f2937; -fx-font-size: 16px;"/>
+                    <VBox fx:id="chartEvolution" prefHeight="250"
+                          style="-fx-background-color: white; -fx-background-radius: 8;
+                                 -fx-border-color: #e5e7eb; -fx-border-width: 1px; -fx-padding: 16;">
+                        <Label text="Graphique d'évolution des paiements par jour"
+                               style="-fx-text-fill: #6b7280; -fx-font-size: 12px; -fx-alignment: center;"/>
+                        <!-- Simulation d'un graphique linéaire -->
+                        <HBox spacing="2" alignment="BOTTOM_CENTER" style="-fx-padding: 20;">
+                            <VBox spacing="2" alignment="BOTTOM_CENTER">
+                                <Rectangle width="8" height="40" style="-fx-fill: #10b981;"/>
+                                <Label text="J1" style="-fx-font-size: 8px;"/>
+                            </VBox>
+                            <VBox spacing="2" alignment="BOTTOM_CENTER">
+                                <Rectangle width="8" height="60" style="-fx-fill: #10b981;"/>
+                                <Label text="J2" style="-fx-font-size: 8px;"/>
+                            </VBox>
+                            <VBox spacing="2" alignment="BOTTOM_CENTER">
+                                <Rectangle width="8" height="35" style="-fx-fill: #10b981;"/>
+                                <Label text="J3" style="-fx-font-size: 8px;"/>
+                            </VBox>
+                            <VBox spacing="2" alignment="BOTTOM_CENTER">
+                                <Rectangle width="8" height="80" style="-fx-fill: #10b981;"/>
+                                <Label text="J4" style="-fx-font-size: 8px;"/>
+                            </VBox>
+                            <VBox spacing="2" alignment="BOTTOM_CENTER">
+                                <Rectangle width="8" height="55" style="-fx-fill: #10b981;"/>
+                                <Label text="J5" style="-fx-font-size: 8px;"/>
+                            </VBox>
+                            <VBox spacing="2" alignment="BOTTOM_CENTER">
+                                <Rectangle width="8" height="90" style="-fx-fill: #10b981;"/>
+                                <Label text="J6" style="-fx-font-size: 8px;"/>
+                            </VBox>
+                            <VBox spacing="2" alignment="BOTTOM_CENTER">
+                                <Rectangle width="8" height="45" style="-fx-fill: #10b981;"/>
+                                <Label text="J7" style="-fx-font-size: 8px;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Répartition par méthode -->
+                <VBox spacing="16" prefWidth="450"
+                      style="-fx-background-color: rgba(248, 250, 252, 0.9);
+                             -fx-background-radius: 16; -fx-padding: 20;">
+                    <Label text="💳 Répartition par Méthode de Paiement"
+                           style="-fx-font-weight: 700; -fx-text-fill: #1f2937; -fx-font-size: 16px;"/>
+                    <VBox spacing="12" style="-fx-padding: 16;">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="💵" style="-fx-font-size: 16px;"/>
+                            <Label text="Espèces" style="-fx-font-weight: 600; -fx-min-width: 100;"/>
+                            <ProgressBar fx:id="pbEspeces" prefWidth="200" progress="0.4" 
+                                       style="-fx-accent: #10b981;"/>
+                            <Label fx:id="lblPourcentEspeces" text="40%" style="-fx-font-weight: 600;"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="💳" style="-fx-font-size: 16px;"/>
+                            <Label text="Carte" style="-fx-font-weight: 600; -fx-min-width: 100;"/>
+                            <ProgressBar fx:id="pbCarte" prefWidth="200" progress="0.3" 
+                                       style="-fx-accent: #3b82f6;"/>
+                            <Label fx:id="lblPourcentCarte" text="30%" style="-fx-font-weight: 600;"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="🏦" style="-fx-font-size: 16px;"/>
+                            <Label text="Virement" style="-fx-font-weight: 600; -fx-min-width: 100;"/>
+                            <ProgressBar fx:id="pbVirement" prefWidth="200" progress="0.2" 
+                                       style="-fx-accent: #f59e0b;"/>
+                            <Label fx:id="lblPourcentVirement" text="20%" style="-fx-font-weight: 600;"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="📱" style="-fx-font-size: 16px;"/>
+                            <Label text="Mobile Money" style="-fx-font-weight: 600; -fx-min-width: 100;"/>
+                            <ProgressBar fx:id="pbMobile" prefWidth="200" progress="0.1" 
+                                       style="-fx-accent: #a855f7;"/>
+                            <Label fx:id="lblPourcentMobile" text="10%" style="-fx-font-weight: 600;"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </HBox>
+
+            <!-- Tableaux d'analyse -->
+            <HBox spacing="20" alignment="CENTER">
+                <!-- Top clients -->
+                <VBox spacing="16" prefWidth="450"
+                      style="-fx-background-color: rgba(248, 250, 252, 0.9);
+                             -fx-background-radius: 16; -fx-padding: 20;">
+                    <Label text="🏆 Top Clients (CA)"
+                           style="-fx-font-weight: 700; -fx-text-fill: #1f2937; -fx-font-size: 16px;"/>
+                    <TableView fx:id="tableTopClients" prefHeight="200"
+                               style="-fx-background-radius: 8;">
+                        <columns>
+                            <TableColumn fx:id="colClientNom" text="Client" prefWidth="200"/>
+                            <TableColumn fx:id="colClientCA" text="CA (FCFA)" prefWidth="100"/>
+                            <TableColumn fx:id="colClientNbCmd" text="Nb Cmd" prefWidth="80"/>
+                            <TableColumn fx:id="colClientMoyenne" text="Moyenne" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- Paiements en retard -->
+                <VBox spacing="16" prefWidth="450"
+                      style="-fx-background-color: rgba(248, 250, 252, 0.9);
+                             -fx-background-radius: 16; -fx-padding: 20;">
+                    <Label text="🚨 Paiements en Retard"
+                           style="-fx-font-weight: 700; -fx-text-fill: #ef4444; -fx-font-size: 16px;"/>
+                    <TableView fx:id="tableRetards" prefHeight="200"
+                               style="-fx-background-radius: 8;">
+                        <columns>
+                            <TableColumn fx:id="colRetardClient" text="Client" prefWidth="150"/>
+                            <TableColumn fx:id="colRetardCommande" text="Commande" prefWidth="100"/>
+                            <TableColumn fx:id="colRetardMontant" text="Montant" prefWidth="100"/>
+                            <TableColumn fx:id="colRetardJours" text="Retard" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

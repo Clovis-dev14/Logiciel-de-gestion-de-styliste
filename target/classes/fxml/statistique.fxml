@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.mycompany.logiciel.projetlogiciel.controllers.StatistiqueController" prefWidth="1200" prefHeight="730" style="-fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    
+    <!-- Sidebar identique aux autres pages -->
+    <left>
+        <VBox spacing="0" prefWidth="280" style="-fx-background-color: #26367e; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 20, 0.3, 0, 0); -fx-border-color: rgba(255, 255, 255, 0.2); -fx-border-width: 0 1px 0 0;">
+            <!-- Logo Section -->
+            <HBox alignment="CENTER" spacing="16" style="-fx-padding: 32 24; -fx-background-color: rgba(255, 255, 255, 0.05); -fx-border-color: rgba(255, 255, 255, 0.1); -fx-border-width: 0 0 1px 0;">
+                <Label text="✂️" style="-fx-font-size: 24px; -fx-padding: 12; -fx-background-color: linear-gradient(to bottom right, #6366f1, #a855f7); -fx-background-radius: 50%; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.5), 15, 0.3, 0, 0);"/>
+                <VBox>
+                    <Label text="TAILLEUR" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: #ffffff; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 2, 0.0, 0, 1);"/>
+                    <Label text="PRO" style="-fx-font-size: 12px; -fx-font-weight: 500; -fx-text-fill: rgba(255, 255, 255, 0.8); -fx-letter-spacing: 1px;"/>
+                </VBox>
+            </HBox>
+            
+            <Region prefHeight="24"/>
+            
+            <!-- Navigation -->
+            <VBox spacing="8" style="-fx-padding: 0 16;">
+                <Button fx:id="btnDashboard" text="📊 Tableau de bord" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                <Button fx:id="btnClients" text="👥 Clients" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                <Button fx:id="btnMesures" text="📏 Mesures" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                <Button fx:id="btnCommandes" text="📋 Commandes" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                <Button fx:id="btnPaiements" text="💳 Paiements" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                <Button fx:id="btnStats" text="📈 Statistiques" style="-fx-background-color: rgba(255, 255, 255, 0.2); -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: 700; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.3), 12, 0.0, 0, 0); -fx-border-color: rgba(255, 255, 255, 0.3); -fx-border-width: 1px;"/>
+                <Button fx:id="btnRdv" text="📅 Rendez-vous" style="-fx-background-color: transparent; -fx-text-fill:  #ffffff; -fx-font-size: 16px; -fx-font-weight: 900; -fx-alignment: CENTER_LEFT; -fx-padding: 16 20; -fx-cursor: hand; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+            </VBox>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <!-- Profil Admin -->
+            <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 20; -fx-background-color: rgba(255, 255, 255, 0.05); -fx-background-radius: 12; -fx-border-radius: 12; -fx-margin: 16;">
+                <Label text="👤" style="-fx-font-size: 18px; -fx-padding: 8; -fx-background-color: linear-gradient(to bottom right, #10b981, #059669); -fx-background-radius: 50%; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.5), 8, 0.2, 0, 0);"/>
+                <VBox>
+                    <Label text="Admin" style="-fx-text-fill: #ffffff; -fx-font-weight: 600; -fx-font-size: 14px;"/>
+                    <Label text="En ligne" style="-fx-text-fill: rgba(255, 255, 255, 0.7); -fx-font-size: 12px;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </left>
+    
+    <!-- Header -->
+    <top>
+        <HBox spacing="24" alignment="CENTER_LEFT" prefHeight="80" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0.0, 0, 2); -fx-border-color: rgba(255, 255, 255, 0.2); -fx-border-width: 0 0 1px 0; -fx-padding: 20 32;">
+            <Label text="Gestion Statistiques" style="-fx-font-size: 28px; -fx-font-weight: 800; -fx-text-fill: #1e293b; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 2, 0.0, 0, 1);"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="16" alignment="CENTER_RIGHT">
+                <Label fx:id="lblCurrentDate" text="23 juillet 2025" style="-fx-font-size: 14px; -fx-text-fill: #64748b; -fx-font-weight: 500;"/>
+                <Button fx:id="btnNotifications" text="🔔" style="-fx-background-color: rgba(255, 255, 255, 0.8); -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0.0, 0, 2);"/>
+                <Button fx:id="btnLogout" text="Déconnexion" style="-fx-background-color: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); -fx-text-fill: #ffffff; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 20; -fx-font-weight: 600; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.3), 6, 0.0, 0, 2);"/>
+            </HBox>
+        </HBox>
+    </top>
+    
+    <!-- Contenu principal -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-hbar-policy: never;">
+            <VBox spacing="24" style="-fx-padding: 32;">
+                
+                <!-- Contrôles de période -->
+                <HBox spacing="16" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 16; -fx-border-radius: 16; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 12, 0.0, 0, 4);">
+                    <Label text="📅 Période d'analyse :" style="-fx-font-size: 16px; -fx-font-weight: 600; -fx-text-fill: #1e293b;"/>
+                    <ComboBox fx:id="cbPeriode" promptText="Sélectionner une période" prefWidth="180" style="-fx-background-color: rgba(248, 250, 252, 0.8); -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 8; -fx-font-size: 14px;"/>
+                    <DatePicker fx:id="dateDebut" promptText="Date début" style="-fx-background-color: rgba(248, 250, 252, 0.8); -fx-background-radius: 10; -fx-border-radius: 10;"/>
+                    <DatePicker fx:id="dateFin" promptText="Date fin" style="-fx-background-color: rgba(248, 250, 252, 0.8); -fx-background-radius: 10; -fx-border-radius: 10;"/>
+                    <Button fx:id="btnActualiser" text="🔄 Actualiser" style="-fx-background-color: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); -fx-text-fill: #000000; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 20; -fx-font-weight: 600; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.3), 6, 0.0, 0, 3);"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnExporterRapport" text="📊 Exporter Rapport" style="-fx-background-color: linear-gradient(135deg, #10b981 0%, #059669 100%); -fx-text-fill: #000000; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 20; -fx-font-weight: 600; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.3), 6, 0.0, 0, 3);"/>
+                </HBox>
+
+                <!-- Indicateurs clés (KPIs) -->
+                <VBox spacing="20">
+                    <Label text="📊 Indicateurs Clés de Performance" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #f59e0b;; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 2, 0.0, 0, 1);"/>
+                    
+                    <HBox spacing="16" alignment="CENTER">
+                        <!-- KPI Revenus -->
+                        <VBox spacing="12" alignment="CENTER_LEFT" prefWidth="180" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 16; -fx-border-radius: 16; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 12, 0.0, 0, 4); -fx-border-color: rgba(16, 185, 129, 0.3); -fx-border-width: 1px;">
+                            <Label text="💰" style="-fx-font-size: 28px; -fx-text-fill: #10b981;"/>
+                            <Label text="Chiffre d'Affaires" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 12px;"/>
+                            <Label fx:id="lblChiffreAffaires" text="0 FCFA" style="-fx-text-fill: #10b981; -fx-font-weight: 800; -fx-font-size: 18px;"/>
+                            <Label fx:id="lblEvolutionCA" text="+0% vs période précédente" style="-fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: 600;"/>
+                        </VBox>
+                        
+                        <!-- KPI Commandes -->
+                        <VBox spacing="12" alignment="CENTER_LEFT" prefWidth="180" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 16; -fx-border-radius: 16; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 12, 0.0, 0, 4); -fx-border-color: rgba(59, 130, 246, 0.3); -fx-border-width: 1px;">
+                            <Label text="📋" style="-fx-font-size: 28px; -fx-text-fill: #3b82f6;"/>
+                            <Label text="Total Commandes" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 12px;"/>
+                            <Label fx:id="lblTotalCommandesKPI" text="0" style="-fx-text-fill: #3b82f6; -fx-font-weight: 800; -fx-font-size: 24px;"/>
+                            <Label fx:id="lblEvolutionCommandes" text="+0% vs période précédente" style="-fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: 600;"/>
+                        </VBox>
+                        
+                        <!-- KPI Clients -->
+                        <VBox spacing="12" alignment="CENTER_LEFT" prefWidth="180" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 16; -fx-border-radius: 16; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 12, 0.0, 0, 4); -fx-border-color: rgba(245, 158, 11, 0.3); -fx-border-width: 1px;">
+                            <Label text="👥" style="-fx-font-size: 28px; -fx-text-fill: #f59e0b;"/>
+                            <Label text="Nouveaux Clients" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 12px;"/>
+                            <Label fx:id="lblNouveauxClients" text="0" style="-fx-text-fill: #f59e0b; -fx-font-weight: 800; -fx-font-size: 24px;"/>
+                            <Label fx:id="lblEvolutionClients" text="+0% vs période précédente" style="-fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: 600;"/>
+                        </VBox>
+                        
+                        <!-- KPI Panier Moyen -->
+                        <VBox spacing="12" alignment="CENTER_LEFT" prefWidth="180" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 16; -fx-border-radius: 16; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 12, 0.0, 0, 4); -fx-border-color: rgba(99, 102, 241, 0.3); -fx-border-width: 1px;">
+                            <Label text="🛒" style="-fx-font-size: 28px; -fx-text-fill: #6366f1;"/>
+                            <Label text="Panier Moyen" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 12px;"/>
+                            <Label fx:id="lblPanierMoyen" text="0 FCFA" style="-fx-text-fill: #6366f1; -fx-font-weight: 800; -fx-font-size: 18px;"/>
+                            <Label fx:id="lblEvolutionPanier" text="+0% vs période précédente" style="-fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: 600;"/>
+                        </VBox>
+                        
+                        <!-- KPI Taux de Conversion -->
+                        <VBox spacing="12" alignment="CENTER_LEFT" prefWidth="180" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 16; -fx-border-radius: 16; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 12, 0.0, 0, 4); -fx-border-color: rgba(139, 92, 246, 0.3); -fx-border-width: 1px;">
+                            <Label text="🎯" style="-fx-font-size: 28px; -fx-text-fill: #8b5cf6;"/>
+                            <Label text="Taux de Livraison" style="-fx-text-fill: #64748b; -fx-font-weight: 600; -fx-font-size: 12px;"/>
+                            <Label fx:id="lblTauxLivraison" text="0%" style="-fx-text-fill: #8b5cf6; -fx-font-weight: 800; -fx-font-size: 24px;"/>
+                            <Label fx:id="lblEvolutionTaux" text="+0% vs période précédente" style="-fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: 600;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Graphiques -->
+                <HBox spacing="24" alignment="CENTER">
+                    <!-- Graphique Revenus -->
+                    <VBox spacing="16" prefWidth="500" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 20, 0.0, 0, 8);">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="📈" style="-fx-font-size: 20px; -fx-text-fill: #10b981;"/>
+                            <Label text="Évolution du Chiffre d'Affaires" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        </HBox>
+                        <LineChart fx:id="chartRevenus" prefHeight="300" style="-fx-background-color: transparent;">
+                            <xAxis>
+                                <CategoryAxis fx:id="xAxisRevenus" label="Période"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis fx:id="yAxisRevenus" label="Revenus (FCFA)"/>
+                            </yAxis>
+                        </LineChart>
+                    </VBox>
+                    
+                    <!-- Graphique Commandes par Statut -->
+                    <VBox spacing="16" prefWidth="400" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 20, 0.0, 0, 8);">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="🍩" style="-fx-font-size: 20px; -fx-text-fill: #6366f1;"/>
+                            <Label text="Répartition des Commandes" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        </HBox>
+                        <PieChart fx:id="chartCommandes" prefHeight="300" style="-fx-background-color: transparent;"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="24" alignment="CENTER">
+                    <!-- Graphique Top Clients -->
+                    <VBox spacing="16" prefWidth="450" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 20, 0.0, 0, 8);">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="🏆" style="-fx-font-size: 20px; -fx-text-fill: #f59e0b;"/>
+                            <Label text="Top 10 Clients" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        </HBox>
+                        <BarChart fx:id="chartTopClients" prefHeight="300" style="-fx-background-color: transparent;">
+                            <xAxis>
+                                <CategoryAxis fx:id="xAxisClients" label="Clients"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis fx:id="yAxisClients" label="Commandes"/>
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+                    
+                    <!-- Graphique Méthodes de Paiement -->
+                    <VBox spacing="16" prefWidth="450" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 20, 0.0, 0, 8);">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="💳" style="-fx-font-size: 20px; -fx-text-fill: #3b82f6;"/>
+                            <Label text="Méthodes de Paiement Préférées" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        </HBox>
+                        <PieChart fx:id="chartPaiements" prefHeight="300" style="-fx-background-color: transparent;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Tableaux de performance -->
+                <HBox spacing="24" alignment="CENTER">
+                    <!-- Performance par mois -->
+                    <VBox spacing="16" prefWidth="450" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 20, 0.0, 0, 8);">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="📅" style="-fx-font-size: 20px; -fx-text-fill: #8b5cf6;"/>
+                            <Label text="Performance Mensuelle" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        </HBox>
+                        <TableView fx:id="tablePerformanceMensuelle" prefHeight="250" style="-fx-background-color: transparent; -fx-background-radius: 12; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 8, 0.0, 0, 2);">
+                            <columns>
+                                <TableColumn fx:id="colMois" text="Mois" prefWidth="100"/>
+                                <TableColumn fx:id="colCommandesMois" text="Commandes" prefWidth="100"/>
+                                <TableColumn fx:id="colRevenusMois" text="Revenus" prefWidth="120"/>
+                                <TableColumn fx:id="colPanierMoyenMois" text="Panier Moyen" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                    
+                    <!-- Analyse des délais -->
+                    <VBox spacing="16" prefWidth="450" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 20, 0.0, 0, 8);">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="⏱️" style="-fx-font-size: 20px; -fx-text-fill: #ef4444;"/>
+                            <Label text="Analyse des Délais" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                        </HBox>
+                        
+                        <!-- Statistiques de délais -->
+                        <VBox spacing="12">
+                            <HBox spacing="20" alignment="CENTER_LEFT">
+                                <VBox alignment="CENTER" spacing="4">
+                                    <Label text="Délai Moyen" style="-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                                    <Label fx:id="lblDelaiMoyen" text="0 jours" style="-fx-text-fill: #3b82f6; -fx-font-size: 18px; -fx-font-weight: 800;"/>
+                                </VBox>
+                                <VBox alignment="CENTER" spacing="4">
+                                    <Label text="En Retard" style="-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                                    <Label fx:id="lblCommandesRetard" text="0%" style="-fx-text-fill: #ef4444; -fx-font-size: 18px; -fx-font-weight: 800;"/>
+                                </VBox>
+                                <VBox alignment="CENTER" spacing="4">
+                                    <Label text="À l'Heure" style="-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                                    <Label fx:id="lblCommandesHeure" text="0%" style="-fx-text-fill: #10b981; -fx-font-size: 18px; -fx-font-weight: 800;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <!-- Graphique des délais -->
+                            <BarChart fx:id="chartDelais" prefHeight="180" style="-fx-background-color: transparent;">
+                                <xAxis>
+                                    <CategoryAxis fx:id="xAxisDelais" label="Catégories"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis fx:id="yAxisDelais" label="Nombre de commandes"/>
+                                </yAxis>
+                            </BarChart>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Alertes et recommandations -->
+                <VBox spacing="16" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 20, 0.0, 0, 8);">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label text="🚨" style="-fx-font-size: 20px; -fx-text-fill: #f59e0b;"/>
+                        <Label text="Alertes et Recommandations" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                    </HBox>
+                    
+                    <VBox spacing="12">
+                        <!-- Alerte commandes en retard -->
+                        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: rgba(239, 68, 68, 0.1); -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12; -fx-border-color: rgba(239, 68, 68, 0.3); -fx-border-width: 1px;">
+                            <Label text="⚠️" style="-fx-font-size: 16px;"/>
+                            <VBox spacing="4">
+                                <Label fx:id="lblAlerteRetard" text="0 commandes en retard nécessitent votre attention" style="-fx-text-fill: #ef4444; -fx-font-weight: 600; -fx-font-size: 14px;"/>
+                                <Label text="Action recommandée : Contacter les clients concernés" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                            </VBox>
+                        </HBox>
+                        
+                        <!-- Recommandation clients fidèles -->
+                        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: rgba(16, 185, 129, 0.1); -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12; -fx-border-color: rgba(16, 185, 129, 0.3); -fx-border-width: 1px;">
+                            <Label text="💡" style="-fx-font-size: 16px;"/>
+                            <VBox spacing="4">
+                                <Label fx:id="lblRecommandationFideles" text="5 clients fidèles n'ont pas commandé ce mois" style="-fx-text-fill: #10b981; -fx-font-weight: 600; -fx-font-size: 14px;"/>
+                                <Label text="Action recommandée : Envoyer une offre spéciale" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                            </VBox>
+                        </HBox>
+                        
+                        <!-- Opportunité d'amélioration -->
+                        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: rgba(59, 130, 246, 0.1); -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12; -fx-border-color: rgba(59, 130, 246, 0.3); -fx-border-width: 1px;">
+                            <Label text="📊" style="-fx-font-size: 16px;"/>
+                            <VBox spacing="4">
+                                <Label fx:id="lblOpportunite" text="Le panier moyen a baissé de 5% ce mois" style="-fx-text-fill: #3b82f6; -fx-font-weight: 600; -fx-font-size: 14px;"/>
+                                <Label text="Action recommandée : Proposer des services complémentaires" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Résumé exécutif -->
+                <VBox spacing="16" style="-fx-background-color: linear-gradient(135deg, #1e293b 0%, #334155 100%); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 32; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 20, 0.0, 0, 8);">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label text="📋" style="-fx-font-size: 24px; -fx-text-fill: #f59e0b;"/>
+                        <Label text="Résumé Exécutif" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #6366f1;"/>
+                    </HBox>
+                    
+                    <HBox spacing="32" alignment="CENTER">
+                        <!-- Points forts -->
+                        <VBox spacing="12" prefWidth="300">
+                            <Label text="✅ Points Forts" style="-fx-text-fill: #10b981; -fx-font-weight: 700; -fx-font-size: 16px;"/>
+                            <VBox spacing="8">
+                                <Label fx:id="lblPointFort1" text="• Croissance du CA de +12% ce mois" style="-fx-text-fill: #000000; -fx-font-size: 14px;"/>
+                                <Label fx:id="lblPointFort2" text="• Taux de satisfaction client : 95%" style="-fx-text-fill: #000000; -fx-font-size: 14px;"/>
+                                <Label fx:id="lblPointFort3" text="• 85% des commandes livrées à l'heure" style="-fx-text-fill: #000000; -fx-font-size: 14px;"/>
+                            </VBox>
+                        </VBox>
+                        
+                        <!-- Points à améliorer -->
+                        <VBox spacing="12" prefWidth="300">
+                            <Label text="⚠️ Points à Améliorer" style="-fx-text-fill: #f59e0b; -fx-font-weight: 700; -fx-font-size: 16px;"/>
+                            <VBox spacing="8">
+                                <Label fx:id="lblAmelioration1" text="• Réduire le délai moyen de livraison" style="-fx-text-fill: #000000; -fx-font-size: 14px;"/>
+                                <Label fx:id="lblAmelioration2" text="• Augmenter la fidélisation client" style="-fx-text-fill: #000000; -fx-font-size: 14px;"/>
+                                <Label fx:id="lblAmelioration3" text="• Diversifier les méthodes de paiement" style="-fx-text-fill: #000000; -fx-font-size: 14px;"/>
+                            </VBox>
+                        </VBox>
+                        
+                        <!-- Objectifs -->
+                        <VBox spacing="12" prefWidth="300">
+                            <Label text="🎯 Objectifs du Mois Prochain" style="-fx-text-fill: #6366f1; -fx-font-weight: 700; -fx-font-size: 16px;"/>
+                            <VBox spacing="8">
+                                <Label fx:id="lblObjectif1" text="• Atteindre 50 nouvelles commandes" style="-fx-text-fill: #000000; -fx-font-size: 14px;"/>
+                                <Label fx:id="lblObjectif2" text="• Augmenter le panier moyen de 10%" style="-fx-text-fill: #000000; -fx-font-size: 14px;"/>
+                                <Label fx:id="lblObjectif3" text="• Réduire les retards à moins de 5%" style="-fx-text-fill: #000000; -fx-font-size: 14px;"/>
+                            </VBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

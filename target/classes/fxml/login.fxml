@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.effect.DropShadow?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.2-ea" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.mycompany.logiciel.projetlogiciel.controllers.LoginController">
+   <children>
+      <!-- Arrière-plan dégradé -->
+      <VBox alignment="CENTER" prefHeight="800.0" prefWidth="1200.0" 
+            style="-fx-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+         <children>
+            <!-- Conteneur principal de connexion -->
+            <VBox alignment="CENTER" maxWidth="450.0" prefWidth="450.0" spacing="30.0" 
+                  style="-fx-background-color: white; -fx-background-radius: 20; 
+                         -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 20, 0, 0, 5);">
+               <padding>
+                  <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
+               </padding>
+               <children>
+                  <!-- Logo et titre -->
+                  <VBox alignment="CENTER" spacing="15.0">
+                     <children>
+                        <!-- Icône -->
+                        <VBox alignment="CENTER" prefHeight="80.0" prefWidth="80.0" 
+                              style="-fx-background-color: #667eea; -fx-background-radius: 40;">
+                           <children>
+                              <Label style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;" text="T" />
+                           </children>
+                        </VBox>
+                        <!-- Titre -->
+                        <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #333;" 
+                               text="Gestion Tailleur" />
+                        <!-- Sous-titre -->
+                        <Label style="-fx-font-size: 14px; -fx-text-fill: #666;" 
+                               text="Connectez-vous à votre compte" />
+                     </children>
+                  </VBox>
+                  
+                  <!-- Formulaire -->
+                  <VBox spacing="20.0">
+                     <children>
+                        <!-- Champ nom d'utilisateur -->
+                        <VBox spacing="8.0">
+                           <children>
+                              <Label style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #333;" 
+                                     text="Nom d'utilisateur" />
+                              <TextField fx:id="usernameField" prefHeight="45.0" 
+                                         promptText="Entrez votre nom d'utilisateur" 
+                                         style="-fx-background-color: #f8f9fa; -fx-border-color: #e9ecef; 
+                                                -fx-border-radius: 8; -fx-background-radius: 8; 
+                                                -fx-font-size: 14px; -fx-padding: 0 15;" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Champ mot de passe -->
+                        <VBox spacing="8.0">
+                           <children>
+                              <Label style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #333;" 
+                                     text="Mot de passe" />
+                              
+                              <!-- PasswordField -->
+                              <PasswordField fx:id="passwordField" prefHeight="45.0" 
+                                             promptText="Entrez votre mot de passe" 
+                                             style="-fx-background-color: #f8f9fa; -fx-border-color: #e9ecef; 
+                                                    -fx-border-radius: 8; -fx-background-radius: 8; 
+                                                    -fx-font-size: 14px; -fx-padding: 0 15;" />
+                              
+                              <!-- TextField (mot de passe visible) -->
+                              <TextField fx:id="passwordVisibleField" prefHeight="45.0" 
+                                         promptText="Entrez votre mot de passe" 
+                                         visible="false" managed="false"
+                                         style="-fx-background-color: #f8f9fa; -fx-border-color: #e9ecef; 
+                                                -fx-border-radius: 8; -fx-background-radius: 8; 
+                                                -fx-font-size: 14px; -fx-padding: 0 15;" />
+                              
+                              <!-- CheckBox afficher mot de passe -->
+                              <CheckBox fx:id="showPasswordCheckBox" text="Afficher le mot de passe" 
+                                        style="-fx-text-fill: #666;" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Options -->
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <CheckBox fx:id="rememberMeBox" style="-fx-text-fill: #666;" 
+                                        text="Se souvenir de moi" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Boutons -->
+                  <VBox spacing="15.0">
+                     <children>
+                        <Button fx:id="loginButton" onAction="#handleLogin" prefHeight="50.0" prefWidth="350.0" 
+                                style="-fx-background-color: #667eea; -fx-text-fill: white; -fx-font-size: 16px; 
+                                       -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" 
+                                text="Se connecter">
+                           <effect>
+                              <DropShadow color="#667eea50" radius="5" />
+                           </effect>
+                        </Button>
+                        <Label style="-fx-text-fill: #999; -fx-font-size: 12px; -fx-text-alignment: center;" 
+                               text="Utilisez vos identifiants de tailleur pour accéder au système" wrapText="true" />
+                     </children>
+                  </VBox>
+                  
+                  <!-- Erreur -->
+                  <Label fx:id="errorLabel" style="-fx-text-fill: #dc3545; -fx-font-size: 12px;" visible="false" />
+               </children>
+            </VBox>
+            
+            <!-- Footer -->
+            <VBox alignment="CENTER" spacing="10.0">
+               <VBox.margin>
+                  <Insets top="40.0" />
+               </VBox.margin>
+               <children>
+                  <Label style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 12px;" 
+                         text="© 2025 Gestion Tailleur - Tous droits réservés" />
+                  <Label style="-fx-text-fill: rgba(255,255,255,0.6); -fx-font-size: 10px;" 
+                         text="Version 1.0.0" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

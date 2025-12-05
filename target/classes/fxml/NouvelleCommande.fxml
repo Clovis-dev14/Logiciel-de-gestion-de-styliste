@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.mycompany.logiciel.projetlogiciel.controllers.NouvelleCommandeController"
+            fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;"
+            prefWidth="900" prefHeight="650">
+
+    <VBox alignment="TOP_CENTER" spacing="20"
+          style="-fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -fx-padding: 30;">
+
+        <!-- Card Container -->
+        <VBox spacing="24" maxWidth="800"
+              style="-fx-background-color: #222222; -fx-background-radius: 20; -fx-padding: 32; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 25, 0.0, 0, 10);">
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="20"
+                  style="-fx-background-color: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+                         -fx-background-radius: 16; -fx-padding: 20;">
+                <Label text="✨" style="-fx-font-size: 28px; -fx-padding: 12;
+                                        -fx-background-color: rgba(255, 255, 255, 0.2);
+                                        -fx-background-radius: 50%;
+                                        -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.3), 8, 0.0, 0, 0);"/>
+                <VBox>
+                    <Label text="NOUVELLE COMMANDE"
+                           style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #ffffff;
+                                  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 2, 0.0, 0, 1);"/>
+                    <Label text="Créer une nouvelle commande client"
+                           style="-fx-font-size: 13px; -fx-text-fill: rgba(255, 255, 255, 0.9);"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblCommandeId" text="CMD-001"
+                       style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #ffffff;
+                              -fx-padding: 8 16; -fx-background-color: rgba(255, 255, 255, 0.2);
+                              -fx-background-radius: 20; -fx-border-color: rgba(255, 255, 255, 0.3);
+                              -fx-border-width: 1px;"/>
+                <Button fx:id="btnClose" text="✕" prefWidth="40" prefHeight="40"
+                        style="-fx-background-color: rgba(255, 255, 255, 0.2); -fx-text-fill: #ffffff;
+                               -fx-background-radius: 50%; -fx-font-size: 18px; -fx-font-weight: 700;
+                               -fx-border-color: rgba(255, 255, 255, 0.3); -fx-border-width: 1px;
+                               -fx-cursor: hand;"
+                        />
+            </HBox>
+
+            <!-- Info rapide -->
+            <HBox spacing="16" alignment="CENTER">
+                <VBox spacing="4" alignment="CENTER"
+                      style="-fx-background-color: rgba(16, 185, 129, 0.1);
+                             -fx-background-radius: 12; -fx-padding: 12;
+                             -fx-border-color: rgba(16, 185, 129, 0.3); -fx-border-width: 1px;">
+                    <Label text="📅" style="-fx-font-size: 18px;"/>
+                    <Label text="Date création" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="lblDateCreation" text="01/08/2025"
+                           style="-fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: #059669;"/>
+                </VBox>
+                <VBox spacing="4" alignment="CENTER"
+                      style="-fx-background-color: rgba(59, 130, 246, 0.1);
+                             -fx-background-radius: 12; -fx-padding: 12;
+                             -fx-border-color: rgba(59, 130, 246, 0.3); -fx-border-width: 1px;">
+                    <Label text="⏱️" style="-fx-font-size: 18px;"/>
+                    <Label text="Délai" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="lblDelai" text="-- jours"
+                           style="-fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: #2563eb;"/>
+                </VBox>
+                <VBox spacing="4" alignment="CENTER"
+                      style="-fx-background-color: rgba(245, 158, 11, 0.1);
+                             -fx-background-radius: 12; -fx-padding: 12;
+                             -fx-border-color: rgba(245, 158, 11, 0.3); -fx-border-width: 1px;">
+                    <Label text="📋" style="-fx-font-size: 18px;"/>
+                    <Label text="Statut" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label text="En Attente"
+                           style="-fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: #d97706;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Formulaire principal -->
+            <GridPane hgap="20" vgap="20"
+                      style="-fx-background-color: rgba(248, 250, 252, 0.9);
+                             -fx-background-radius: 16; -fx-padding: 24;">
+
+                <Label text="👤 Client *" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                       style="-fx-font-weight: 700; -fx-text-fill: #374151;"/>
+                <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <ComboBox fx:id="cbClient" promptText="Sélectionner un client..."
+                              prefWidth="280"
+                              style="-fx-background-radius: 10; -fx-border-color: #d1d5db;"/>
+                    <Label fx:id="lblClientInfo" text=""
+                           style="-fx-font-size: 11px; -fx-text-fill: #6b7280;"/>
+                </VBox>
+
+                <Label text="✂️ Type de vêtement" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                       style="-fx-font-weight: 700; -fx-text-fill: #374151;"/>
+                <ComboBox fx:id="cbTypeVetement" promptText="Type de vêtement"
+                          GridPane.columnIndex="3" GridPane.rowIndex="0"
+                          style="-fx-background-radius: 10; -fx-border-color: #d1d5db;">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Costume complet"/>
+                            <String fx:value="Veste"/>
+                            <String fx:value="Pantalon"/>
+                            <String fx:value="Robe"/>
+                            <String fx:value="Chemise"/>
+                            <String fx:value="Boubou"/>
+                            <String fx:value="Autre"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Label text="📝 Description *" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                       style="-fx-font-weight: 700; -fx-text-fill: #374151;"/>
+                <TextArea fx:id="txtDescription" promptText="Décrivez en détail..."
+                          prefWidth="500" prefHeight="80" wrapText="true"
+                          GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3"
+                          style="-fx-background-radius: 10; -fx-border-color: #d1d5db;"/>
+
+                <Label text="📅 Date Livraison *" GridPane.columnIndex="0" GridPane.rowIndex="2"
+                       style="-fx-font-weight: 700; -fx-text-fill: #374151;"/>
+                <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <DatePicker fx:id="dpDateLivraison" prefWidth="200"
+                                style="-fx-background-radius: 10; -fx-border-color: #d1d5db;"/>
+                    <Label fx:id="lblDateWarning" text=""
+                           style="-fx-font-size: 11px; -fx-text-fill: #ef4444;"/>
+                </VBox>
+
+                <Label text="💰 Prix (FCFA) *" GridPane.columnIndex="2" GridPane.rowIndex="2"
+                       style="-fx-font-weight: 700; -fx-text-fill: #374151;"/>
+                <VBox spacing="8" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                    <TextField fx:id="txtPrix" promptText="0"
+                               style="-fx-background-radius: 10; -fx-border-color: #d1d5db;"/>
+                    <Label fx:id="lblPrixFormate" text=""
+                           style="-fx-font-size: 11px; -fx-text-fill: #059669;"/>
+                </VBox>
+
+                <Label text="⚡ Options" GridPane.columnIndex="0" GridPane.rowIndex="3"
+                       style="-fx-font-weight: 700; -fx-text-fill: #374151;"/>
+                <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <CheckBox fx:id="cbUrgent" text="🚨 Commande urgente"
+                              style="-fx-font-weight: 600; -fx-text-fill: #dc2626;"/>
+                    <Label fx:id="lblUrgentInfo" text="Une commande urgente sera traitée en priorité"
+                           style="-fx-font-size: 11px; -fx-text-fill: #6b7280;"/>
+                </VBox>
+
+                <Label text="🏷️ Client ID" GridPane.columnIndex="2" GridPane.rowIndex="3"
+                       style="-fx-font-weight: 700; -fx-text-fill: #374151;"/>
+                <TextField fx:id="txtClientId" promptText="Auto-généré"
+                           GridPane.columnIndex="3" GridPane.rowIndex="3"
+                           disable="true"
+                           style="-fx-background-color: #f9fafb; -fx-background-radius: 10;
+                                  -fx-border-color: #e5e7eb;"/>
+            </GridPane>
+
+            <!-- Notes -->
+            <VBox spacing="12"
+                  style="-fx-background-color: rgba(255, 247, 237, 0.8);
+                         -fx-background-radius: 16; -fx-padding: 20;
+                         -fx-border-color: rgba(245, 158, 11, 0.3);">
+                <Label text="📋 Notes et instructions spéciales"
+                       style="-fx-font-weight: 700; -fx-text-fill: #92400e;"/>
+                <TextArea fx:id="txtNotes" promptText="Instructions particulières..."
+                          prefHeight="60" wrapText="true"
+                          style="-fx-background-radius: 8; -fx-border-color: #f59e0b;"/>
+            </VBox>
+
+            <!-- Boutons -->
+            <HBox alignment="CENTER" spacing="20" style="-fx-padding: 16 0;">
+                <Button fx:id="btnAnnuler" text="❌ Annuler" prefWidth="140" prefHeight="45"
+                         style="-fx-background-color: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                               -fx-text-fill: #000000; -fx-background-radius: 12;"/>
+                <Button fx:id="btnEnregistrer" text="💾 Enregistrer la Commande"
+                        prefWidth="200" prefHeight="45"
+                        style="-fx-background-color: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                               -fx-text-fill: #000000; -fx-background-radius: 12;"/>
+            </HBox>
+
+        </VBox>
+    </VBox>
+</ScrollPane>
